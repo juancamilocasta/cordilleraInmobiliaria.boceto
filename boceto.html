@@ -1,0 +1,836 @@
+<!doctype html>
+<html class="light" lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Cordillera Inmobiliaria - Búsqueda de Propiedades</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,typography,container-queries"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&amp;family=Montserrat:wght@300;400;500;600;700&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              primary: "#8B734B",
+              secondary: "#1A3C34",
+              "background-light": "#F9FAFB",
+              "background-dark": "#0F172A",
+            },
+            fontFamily: {
+              display: ["Cinzel", "serif"],
+              body: ["Montserrat", "sans-serif"],
+            },
+            borderRadius: {
+              DEFAULT: "0.5rem",
+            },
+          },
+        },
+      };
+    </script>
+    <style type="text/tailwindcss">
+      .gold-gradient {
+        background: linear-gradient(
+          135deg,
+          #bf953f,
+          #fcf6ba,
+          #b38728,
+          #fbf5b7,
+          #aa771c
+        );
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+      .hero-pattern {
+        background-image:
+          linear-gradient(rgba(26, 60, 52, 0.85), rgba(26, 60, 52, 0.95)),
+          url(https://lh3.googleusercontent.com/aida-public/AB6AXuAy2tEvcsbu-FyQIzIx40Tslm4YUAZTbm1mIzOPl3imWKaisjq7QFvIU98O6uFR4snZxI5YV-NUjB6P5ZhnDvATCaZa9nnElDBhlHp5zawOo_o0FByFEyJS_xSY24gITnqbhW0vCR3vC9u7hylZ1mRPXSCKbu2bsX2X7k2S6_ExVqLuPqvWebVS7BB0Q0uhbCZLw40RwH65yPmlAUtsDjxHYLA6r6D69vUgvZ8ty4oS17A152Ux91070jAZjrM3pMFBf9R4nOf1ni_D);
+        background-size: cover;
+        background-position: center;
+      }
+      .whatsapp-float {
+        transition: transform 0.3s ease;
+      }
+      .whatsapp-float:hover {
+        transform: scale(1.1);
+      }
+      .material-symbols-outlined {
+        font-variation-settings:
+          "FILL" 0,
+          "wght" 400,
+          "GRAD" 0,
+          "opsz" 24;
+      }
+    </style>
+  </head>
+  <body
+    class="font-body bg-background-light dark:bg-background-dark text-slate-800 dark:text-slate-100 transition-colors duration-300"
+  >
+    <header
+      class="bg-secondary text-white sticky top-0 z-50 shadow-lg border-b border-primary/20"
+    >
+      <!-- 
+
+    TODO: usar Cloudinary para las imagenes
+    https://drive.google.com/uc?export=view&id=
+      src="https://drive.google.com/uc?export=view&id=1RQeUr4CbIV0gbq_USn-lzCTWENnIAo9e"
+               -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between items-center h-20">
+          <div class="flex items-center space-x-3">
+            <img
+              alt="Cordillera Inmobiliaria Logo"
+              class="h-16 w-auto object-contain"
+              src="https://cordillerainmobiliaria.com/assets/logoEnBlanco-DSx2lb2l.png"
+            />
+            <div class="hidden md:block">
+              <h1 class="font-display text-xl tracking-widest text-white">
+                CORDILLERA
+              </h1>
+              <p class="text-[10px] tracking-[0.3em] text-primary uppercase">
+                Inmobiliaria
+              </p>
+            </div>
+          </div>
+          <div class="hidden lg:flex items-center space-x-8">
+            <div class="flex flex-col items-end">
+              <span
+                class="text-xs text-primary font-bold uppercase tracking-wider"
+                >CONTACTO</span
+              >
+              <span class="text-sm">+54 294 4123 4567</span>
+            </div>
+            <div class="flex items-center space-x-4">
+              <a class="hover:text-primary transition-colors" href="#"
+                ><img
+                  alt="Facebook"
+                  class="w-5 h-5"
+                  src="/img/banner-icons/facebook.png"
+              /></a>
+              <a class="hover:text-primary transition-colors" href="#"
+                ><img
+                  alt="Instagram"
+                  class="w-5 h-5"
+                  src="/img/banner-icons/ig.png"
+              /></a>
+              <a class="hover:text-primary transition-colors" href="#"
+                ><img
+                  alt="TikTok"
+                  class="w-5 h-5"
+                  src="/img/banner-icons/tik tok.png"
+              /></a>
+              <a class="hover:text-primary transition-colors" href="#"
+                ><img
+                  alt="mail"
+                  class="w-5 h-5"
+                  src="/img/banner-icons/mail.png"
+              /></a>
+            </div>
+            <!-- <button
+              class="bg-primary hover:bg-opacity-90 text-white px-6 py-2 rounded-full font-semibold text-sm transition-all shadow-md"
+            >
+              ACCESO CLIENTE
+            </button> -->
+            <button
+              class="p-2 rounded-full hover:bg-white/10"
+              onclick="document.documentElement.classList.toggle('dark')"
+            >
+              <span class="material-symbols-outlined">dark_mode</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+    <section class="hero-pattern py-16 lg:py-24 relative">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center mb-12">
+        <h2
+          class="font-display text-4xl md:text-5xl lg:text-6xl text-white mb-4 uppercase"
+        >
+          TU LUGAR EN EL MUNDO ESTÁ AQUÍ
+        </h2>
+        <p class="text-slate-300 text-lg md:text-xl max-w-2xl mx-auto">
+          ¡Creemos que todos merecen un hogar de calidad. Por eso, te ofrecemos
+          una selección urbana pensada en tu comodidad y presupuesto. ¡Ven a
+          descubrir tu nueva casa!
+        </p>
+      </div>
+      <div class="max-w-6xl mx-auto px-4">
+        <div
+          class="bg-white/95 dark:bg-slate-900/95 backdrop-blur-md rounded-2xl shadow-2xl p-6 lg:p-8 border border-white/20"
+        >
+          <div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-4">
+            <div>
+              <label
+                class="block text-xs font-bold text-slate-500 dark:text-slate-400 uppercase mb-2"
+                >OPERACIÓN</label
+              >
+              <select
+                class="w-full rounded-lg border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm focus:ring-primary focus:border-primary"
+              >
+                <option>Venta</option>
+                <option>Alquiler</option>
+              </select>
+            </div>
+            <div>
+              <label
+                class="block text-xs font-bold text-slate-500 dark:text-slate-400 uppercase mb-2"
+                >UBICACIÓN</label
+              >
+              <div class="relative">
+                <span
+                  class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-lg"
+                  >location_on</span
+                >
+                <input
+                  class="w-full pl-10 rounded-lg border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm focus:ring-primary focus:border-primary"
+                  placeholder="Ciudad o Región"
+                  type="text"
+                />
+              </div>
+            </div>
+            <div>
+              <label
+                class="block text-xs font-bold text-slate-500 dark:text-slate-400 uppercase mb-2"
+                >TIPO DE INMUEBLE</label
+              >
+              <select
+                class="w-full rounded-lg border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm focus:ring-primary focus:border-primary"
+              >
+                <option>Todos los tipos</option>
+                <option>Casa</option>
+                <option>Departamento</option>
+                <option>Cabaña</option>
+                <option>Terreno</option>
+              </select>
+            </div>
+            <div>
+              <label
+                class="block text-xs font-bold text-slate-500 dark:text-slate-400 uppercase mb-2"
+                >RANGO DE PRECIO</label
+              >
+              <select
+                class="w-full rounded-lg border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm focus:ring-primary focus:border-primary"
+              >
+                <option>Cualquier precio</option>
+                <option>$500.000 - $1.000.000</option>
+                <option>$1.000.000 - $1.500.000</option>
+                <option>$1.500.000 - $2.000.000</option>
+                <option>$2.000.000+</option>
+              </select>
+            </div>
+            <div>
+              <label
+                class="block text-xs font-bold text-slate-500 dark:text-slate-400 uppercase mb-2"
+                >Código propiedad</label
+              >
+              <input
+                class="w-full rounded-lg border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm focus:ring-primary focus:border-primary uppercase"
+                maxlength="4"
+                placeholder="Ej: C102"
+                type="text"
+              />
+            </div>
+          </div>
+          <div class="mt-6 flex justify-center">
+            <button
+              class="bg-secondary text-white px-10 py-3 rounded-lg font-bold flex items-center space-x-2 hover:bg-slate-800 transition-all shadow-xl"
+            >
+              <span class="material-symbols-outlined">search</span>
+              <span>BUSCAR PROPIEDADES</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div
+        class="flex flex-col md:flex-row justify-between items-center mb-10 space-y-4 md:space-y-0"
+      >
+        <div>
+          <h3
+            class="text-2xl font-display text-secondary dark:text-white uppercase tracking-wider"
+          >
+            PROPIEDADES DISPONIBLES
+          </h3>
+          <p class="text-slate-500 dark:text-slate-400 text-sm">
+            Mostrando 24 propiedades...
+          </p>
+        </div>
+        <div class="flex items-center space-x-4">
+          <label class="text-sm font-medium text-slate-600 dark:text-slate-300"
+            >Ordenar por:</label
+          >
+          <select
+            class="rounded-lg border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm focus:ring-primary focus:border-primary"
+          >
+            <option>Más recientes</option>
+            <option>Precio: Menor a Mayor</option>
+            <option>Precio: Mayor a Menor</option>
+            <option>Superficie: Mayor primero</option>
+          </select>
+        </div>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div
+          class="bg-white dark:bg-slate-900 rounded-xl shadow-sm border border-slate-100 dark:border-slate-800 overflow-hidden group hover:shadow-xl transition-all duration-300"
+        >
+          <div class="relative overflow-hidden aspect-[4/3]">
+            <img
+              alt="Cabaña de montaña"
+              class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+              src="https://lh3.googleusercontent.com/aida-public/AB6AXuCtrvK7qdtfhsxnanEz2gDVre0q_9ByosivZIz6W5qQr7Mkclbt0X5uD4kA0J3WFethcN9E3FDyjynj7izop9ST3tw7F4ygjZOziB6cDJnEQVMvEK-NccA0XGnnL6xQ6Fz-PpPNpg_JrmrOGPhlj85eE1LMJZTnVpGJg878WrxswbUGUothxZLuPV7pJ0ihL4z53aK5LLn1bpu7ao8lEjFHqNlWHSJynYQ35A1PPtMaIsW5-bHoNNmnLtIy0LQmtEwnfZYaJlFB5rfp"
+            />
+            <div
+              class="absolute top-4 left-4 bg-primary text-white text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-wider"
+            >
+              VENTA
+            </div>
+            <div
+              class="absolute bottom-4 right-4 bg-white/90 dark:bg-slate-900/90 backdrop-blur px-3 py-1 rounded text-secondary dark:text-white font-bold"
+            >
+              $450.000.000
+            </div>
+          </div>
+          <div class="p-6">
+            <div class="flex items-center text-slate-400 text-xs mb-2">
+              <span class="material-symbols-outlined text-sm mr-1"
+                >location_on</span
+              >
+              Poblado
+            </div>
+            <h4 class="text-lg font-bold text-secondary dark:text-white mb-4">
+              Cabaña Rústica
+            </h4>
+            <div
+              class="grid grid-cols-4 gap-2 py-4 border-y border-slate-50 dark:border-slate-800 mb-6"
+            >
+              <div class="flex flex-col items-center">
+                <span class="material-symbols-outlined text-slate-400 text-xl"
+                  >bed</span
+                >
+                <span class="text-xs font-semibold mt-1">3</span>
+              </div>
+              <div class="flex flex-col items-center">
+                <span class="material-symbols-outlined text-slate-400 text-xl"
+                  >shower</span
+                >
+                <span class="text-xs font-semibold mt-1">2</span>
+              </div>
+              <div class="flex flex-col items-center">
+                <span class="material-symbols-outlined text-slate-400 text-xl"
+                  >directions_car</span
+                >
+                <span class="text-xs font-semibold mt-1">1</span>
+              </div>
+              <div class="flex flex-col items-center">
+                <span class="material-symbols-outlined text-slate-400 text-xl"
+                  >square_foot</span
+                >
+                <span class="text-xs font-semibold mt-1">120m²</span>
+              </div>
+            </div>
+            <button
+              class="w-full border-2 border-primary text-primary hover:bg-primary hover:text-white font-bold py-3 rounded-lg transition-colors duration-300"
+            >
+              Ver Detalles
+            </button>
+          </div>
+        </div>
+        <div
+          class="bg-white dark:bg-slate-900 rounded-xl shadow-sm border border-slate-100 dark:border-slate-800 overflow-hidden group hover:shadow-xl transition-all duration-300"
+        >
+          <div class="relative overflow-hidden aspect-[4/3]">
+            <img
+              alt="Villa Moderna"
+              class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+              src="https://lh3.googleusercontent.com/aida-public/AB6AXuBkfx__WRKSfzwC21RREanKNWjIKn3ABWJaFv58ctG-k7iXXs1LOR4g73Jjbc28YjHLeMuT8L-iKdfLyGHBhu45wUGC6BBj_GI2ZjjlJysIYa8Dj1sCVXT90BTh26xr0YKdvnqHLrTrtswDM4hjA7WcL0cGblMfWXN8UCIrXFxYmJbALqRC8i7GuiyaAo_zPka3WDAJ0-Ink8dPnrdIFPIdqOA_RwIiK1UfZHQleWEf49SP5wgDxXBn1Pchcf9I38q80DZLtmbYOX51"
+            />
+            <div
+              class="absolute top-4 left-4 bg-primary text-white text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-wider"
+            >
+              VENTA
+            </div>
+            <div
+              class="absolute bottom-4 right-4 bg-white/90 dark:bg-slate-900/90 backdrop-blur px-3 py-1 rounded text-secondary dark:text-white font-bold"
+            >
+              $1,250,000
+            </div>
+          </div>
+          <div class="p-6">
+            <div class="flex items-center text-slate-400 text-xs mb-2">
+              <span class="material-symbols-outlined text-sm mr-1"
+                >location_on</span
+              >
+              Robledo
+            </div>
+            <h4 class="text-lg font-bold text-secondary dark:text-white mb-4">
+              Unidad Cerrada
+            </h4>
+            <div
+              class="grid grid-cols-4 gap-2 py-4 border-y border-slate-50 dark:border-slate-800 mb-6"
+            >
+              <div class="flex flex-col items-center">
+                <span class="material-symbols-outlined text-slate-400 text-xl"
+                  >bed</span
+                >
+                <span class="text-xs font-semibold mt-1">5</span>
+              </div>
+              <div class="flex flex-col items-center">
+                <span class="material-symbols-outlined text-slate-400 text-xl"
+                  >shower</span
+                >
+                <span class="text-xs font-semibold mt-1">4</span>
+              </div>
+              <div class="flex flex-col items-center">
+                <span class="material-symbols-outlined text-slate-400 text-xl"
+                  >directions_car</span
+                >
+                <span class="text-xs font-semibold mt-1">2</span>
+              </div>
+              <div class="flex flex-col items-center">
+                <span class="material-symbols-outlined text-slate-400 text-xl"
+                  >square_foot</span
+                >
+                <span class="text-xs font-semibold mt-1">350m²</span>
+              </div>
+            </div>
+            <button
+              class="w-full border-2 border-primary text-primary hover:bg-primary hover:text-white font-bold py-3 rounded-lg transition-colors duration-300"
+            >
+              Ver Detalles
+            </button>
+          </div>
+        </div>
+        <div
+          class="bg-white dark:bg-slate-900 rounded-xl shadow-sm border border-slate-100 dark:border-slate-800 overflow-hidden group hover:shadow-xl transition-all duration-300"
+        >
+          <div class="relative overflow-hidden aspect-[4/3]">
+            <img
+              alt="Chalet de montaña"
+              class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+              src="https://lh3.googleusercontent.com/aida-public/AB6AXuCkWS44S0XU8MrgdzX_Z_OaCcURaGKqNGRLXJyeTdpiUdbSX4YJ_qSOMGYl9jUpXHjvwEaQipJucDG-lmOmXg-Qm_6Bkb-hSy6j0wEs9e5fOh5h4PQW6HWfUc9obQq5OP-XO4RQ8DsYDJ93SqcXhXHsZCKKktCBCOheq_8KCEnFcESCpwhOfMR50Y_G7V-ijhYk-4S28Y6aWYI_XFYc1IfFx8ZQHKRW95_GOe7ghG3LMP3-zlwSbAM2P6La9lrCT6xzUn_nSNuxI1yR"
+            />
+            <div
+              class="absolute top-4 left-4 bg-primary text-white text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-wider"
+            >
+              ALQUILER
+            </div>
+            <div
+              class="absolute bottom-4 right-4 bg-white/90 dark:bg-slate-900/90 backdrop-blur px-3 py-1 rounded text-secondary dark:text-white font-bold"
+            >
+              $4.000.000 /mes
+            </div>
+          </div>
+          <div class="p-6">
+            <div class="flex items-center text-slate-400 text-xs mb-2">
+              <span class="material-symbols-outlined text-sm mr-1"
+                >location_on</span
+              >
+              Bello
+            </div>
+            <h4 class="text-lg font-bold text-secondary dark:text-white mb-4">
+              Chalet Zona Rural
+            </h4>
+            <div
+              class="grid grid-cols-4 gap-2 py-4 border-y border-slate-50 dark:border-slate-800 mb-6"
+            >
+              <div class="flex flex-col items-center">
+                <span class="material-symbols-outlined text-slate-400 text-xl"
+                  >bed</span
+                >
+                <span class="text-xs font-semibold mt-1">2</span>
+              </div>
+              <div class="flex flex-col items-center">
+                <span class="material-symbols-outlined text-slate-400 text-xl"
+                  >shower</span
+                >
+                <span class="text-xs font-semibold mt-1">2</span>
+              </div>
+              <div class="flex flex-col items-center">
+                <span class="material-symbols-outlined text-slate-400 text-xl"
+                  >directions_car</span
+                >
+                <span class="text-xs font-semibold mt-1">1</span>
+              </div>
+              <div class="flex flex-col items-center">
+                <span class="material-symbols-outlined text-slate-400 text-xl"
+                  >square_foot</span
+                >
+                <span class="text-xs font-semibold mt-1">95m²</span>
+              </div>
+            </div>
+            <button
+              class="w-full border-2 border-primary text-primary hover:bg-primary hover:text-white font-bold py-3 rounded-lg transition-colors duration-300"
+            >
+              Ver Detalles
+            </button>
+          </div>
+        </div>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div
+          class="bg-white dark:bg-slate-900 rounded-xl shadow-sm border border-slate-100 dark:border-slate-800 overflow-hidden group hover:shadow-xl transition-all duration-300"
+        >
+          <div class="relative overflow-hidden aspect-[4/3]">
+            <img
+              alt="Cabaña de montaña"
+              class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+              src="https://lh3.googleusercontent.com/aida-public/AB6AXuCtrvK7qdtfhsxnanEz2gDVre0q_9ByosivZIz6W5qQr7Mkclbt0X5uD4kA0J3WFethcN9E3FDyjynj7izop9ST3tw7F4ygjZOziB6cDJnEQVMvEK-NccA0XGnnL6xQ6Fz-PpPNpg_JrmrOGPhlj85eE1LMJZTnVpGJg878WrxswbUGUothxZLuPV7pJ0ihL4z53aK5LLn1bpu7ao8lEjFHqNlWHSJynYQ35A1PPtMaIsW5-bHoNNmnLtIy0LQmtEwnfZYaJlFB5rfp"
+            />
+            <div
+              class="absolute top-4 left-4 bg-primary text-white text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-wider"
+            >
+              VENTA
+            </div>
+            <div
+              class="absolute bottom-4 right-4 bg-white/90 dark:bg-slate-900/90 backdrop-blur px-3 py-1 rounded text-secondary dark:text-white font-bold"
+            >
+              $450.000.000
+            </div>
+          </div>
+          <div class="p-6">
+            <div class="flex items-center text-slate-400 text-xs mb-2">
+              <span class="material-symbols-outlined text-sm mr-1"
+                >location_on</span
+              >
+              Poblado
+            </div>
+            <h4 class="text-lg font-bold text-secondary dark:text-white mb-4">
+              Cabaña Rústica
+            </h4>
+            <div
+              class="grid grid-cols-4 gap-2 py-4 border-y border-slate-50 dark:border-slate-800 mb-6"
+            >
+              <div class="flex flex-col items-center">
+                <span class="material-symbols-outlined text-slate-400 text-xl"
+                  >bed</span
+                >
+                <span class="text-xs font-semibold mt-1">3</span>
+              </div>
+              <div class="flex flex-col items-center">
+                <span class="material-symbols-outlined text-slate-400 text-xl"
+                  >shower</span
+                >
+                <span class="text-xs font-semibold mt-1">2</span>
+              </div>
+              <div class="flex flex-col items-center">
+                <span class="material-symbols-outlined text-slate-400 text-xl"
+                  >directions_car</span
+                >
+                <span class="text-xs font-semibold mt-1">1</span>
+              </div>
+              <div class="flex flex-col items-center">
+                <span class="material-symbols-outlined text-slate-400 text-xl"
+                  >square_foot</span
+                >
+                <span class="text-xs font-semibold mt-1">120m²</span>
+              </div>
+            </div>
+            <button
+              class="w-full border-2 border-primary text-primary hover:bg-primary hover:text-white font-bold py-3 rounded-lg transition-colors duration-300"
+            >
+              Ver Detalles
+            </button>
+          </div>
+        </div>
+        <div
+          class="bg-white dark:bg-slate-900 rounded-xl shadow-sm border border-slate-100 dark:border-slate-800 overflow-hidden group hover:shadow-xl transition-all duration-300"
+        >
+          <div class="relative overflow-hidden aspect-[4/3]">
+            <img
+              alt="Villa Moderna"
+              class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+              src="https://lh3.googleusercontent.com/aida-public/AB6AXuBkfx__WRKSfzwC21RREanKNWjIKn3ABWJaFv58ctG-k7iXXs1LOR4g73Jjbc28YjHLeMuT8L-iKdfLyGHBhu45wUGC6BBj_GI2ZjjlJysIYa8Dj1sCVXT90BTh26xr0YKdvnqHLrTrtswDM4hjA7WcL0cGblMfWXN8UCIrXFxYmJbALqRC8i7GuiyaAo_zPka3WDAJ0-Ink8dPnrdIFPIdqOA_RwIiK1UfZHQleWEf49SP5wgDxXBn1Pchcf9I38q80DZLtmbYOX51"
+            />
+            <div
+              class="absolute top-4 left-4 bg-primary text-white text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-wider"
+            >
+              VENTA
+            </div>
+            <div
+              class="absolute bottom-4 right-4 bg-white/90 dark:bg-slate-900/90 backdrop-blur px-3 py-1 rounded text-secondary dark:text-white font-bold"
+            >
+              $1,250,000
+            </div>
+          </div>
+          <div class="p-6">
+            <div class="flex items-center text-slate-400 text-xs mb-2">
+              <span class="material-symbols-outlined text-sm mr-1"
+                >location_on</span
+              >
+              Robledo
+            </div>
+            <h4 class="text-lg font-bold text-secondary dark:text-white mb-4">
+              Unidad Cerrada
+            </h4>
+            <div
+              class="grid grid-cols-4 gap-2 py-4 border-y border-slate-50 dark:border-slate-800 mb-6"
+            >
+              <div class="flex flex-col items-center">
+                <span class="material-symbols-outlined text-slate-400 text-xl"
+                  >bed</span
+                >
+                <span class="text-xs font-semibold mt-1">5</span>
+              </div>
+              <div class="flex flex-col items-center">
+                <span class="material-symbols-outlined text-slate-400 text-xl"
+                  >shower</span
+                >
+                <span class="text-xs font-semibold mt-1">4</span>
+              </div>
+              <div class="flex flex-col items-center">
+                <span class="material-symbols-outlined text-slate-400 text-xl"
+                  >directions_car</span
+                >
+                <span class="text-xs font-semibold mt-1">2</span>
+              </div>
+              <div class="flex flex-col items-center">
+                <span class="material-symbols-outlined text-slate-400 text-xl"
+                  >square_foot</span
+                >
+                <span class="text-xs font-semibold mt-1">350m²</span>
+              </div>
+            </div>
+            <button
+              class="w-full border-2 border-primary text-primary hover:bg-primary hover:text-white font-bold py-3 rounded-lg transition-colors duration-300"
+            >
+              Ver Detalles
+            </button>
+          </div>
+        </div>
+        <div
+          class="bg-white dark:bg-slate-900 rounded-xl shadow-sm border border-slate-100 dark:border-slate-800 overflow-hidden group hover:shadow-xl transition-all duration-300"
+        >
+          <div class="relative overflow-hidden aspect-[4/3]">
+            <img
+              alt="Chalet de montaña"
+              class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+              src="https://lh3.googleusercontent.com/aida-public/AB6AXuCkWS44S0XU8MrgdzX_Z_OaCcURaGKqNGRLXJyeTdpiUdbSX4YJ_qSOMGYl9jUpXHjvwEaQipJucDG-lmOmXg-Qm_6Bkb-hSy6j0wEs9e5fOh5h4PQW6HWfUc9obQq5OP-XO4RQ8DsYDJ93SqcXhXHsZCKKktCBCOheq_8KCEnFcESCpwhOfMR50Y_G7V-ijhYk-4S28Y6aWYI_XFYc1IfFx8ZQHKRW95_GOe7ghG3LMP3-zlwSbAM2P6La9lrCT6xzUn_nSNuxI1yR"
+            />
+            <div
+              class="absolute top-4 left-4 bg-primary text-white text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-wider"
+            >
+              ALQUILER
+            </div>
+            <div
+              class="absolute bottom-4 right-4 bg-white/90 dark:bg-slate-900/90 backdrop-blur px-3 py-1 rounded text-secondary dark:text-white font-bold"
+            >
+              $4.000.000 /mes
+            </div>
+          </div>
+          <div class="p-6">
+            <div class="flex items-center text-slate-400 text-xs mb-2">
+              <span class="material-symbols-outlined text-sm mr-1"
+                >location_on</span
+              >
+              Bello
+            </div>
+            <h4 class="text-lg font-bold text-secondary dark:text-white mb-4">
+              Chalet Zona Rural
+            </h4>
+            <div
+              class="grid grid-cols-4 gap-2 py-4 border-y border-slate-50 dark:border-slate-800 mb-6"
+            >
+              <div class="flex flex-col items-center">
+                <span class="material-symbols-outlined text-slate-400 text-xl"
+                  >bed</span
+                >
+                <span class="text-xs font-semibold mt-1">2</span>
+              </div>
+              <div class="flex flex-col items-center">
+                <span class="material-symbols-outlined text-slate-400 text-xl"
+                  >shower</span
+                >
+                <span class="text-xs font-semibold mt-1">2</span>
+              </div>
+              <div class="flex flex-col items-center">
+                <span class="material-symbols-outlined text-slate-400 text-xl"
+                  >directions_car</span
+                >
+                <span class="text-xs font-semibold mt-1">1</span>
+              </div>
+              <div class="flex flex-col items-center">
+                <span class="material-symbols-outlined text-slate-400 text-xl"
+                  >square_foot</span
+                >
+                <span class="text-xs font-semibold mt-1">95m²</span>
+              </div>
+            </div>
+            <button
+              class="w-full border-2 border-primary text-primary hover:bg-primary hover:text-white font-bold py-3 rounded-lg transition-colors duration-300"
+            >
+              Ver Detalles
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </main>
+    <footer
+      class="bg-secondary text-white pt-16 pb-8 border-t-4 border-primary"
+    >
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div
+          class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12 mb-16"
+        >
+          <div class="space-y-6">
+            <div class="flex items-center space-x-3">
+              <img
+                alt="Logo"
+                class="h-20 w-auto object-contain"
+                src="https://cordillerainmobiliaria.com/assets/logoEnBlanco-DSx2lb2l.png"
+              />
+              <div>
+                <h5 class="font-display tracking-widest text-lg">CORDILLERA</h5>
+                <p class="text-[8px] tracking-[0.4em] text-primary uppercase">
+                  Inmobiliaria
+                </p>
+              </div>
+            </div>
+            <p class="text-slate-400 text-sm leading-relaxed">
+              Servicios inmobiliarios de excelencia en toda la zona urbana del
+              valle de Aburrá. Encontramos el hogar de tus sueños a tu medida.
+            </p>
+            <div class="flex space-x-5">
+              <a
+                class="p-2.5 bg-slate-800/80 rounded-full hover:bg-primary transition-all transform hover:-translate-y-1"
+                href="#"
+              >
+                <img
+                  alt="Facebook"
+                  class="w-5 h-5"
+                  src="/img/banner-icons/facebook.png"
+                />
+              </a>
+              <a
+                class="p-2.5 bg-slate-800/80 rounded-full hover:bg-primary transition-all transform hover:-translate-y-1"
+                href="#"
+              >
+                <img
+                  alt="Instagram"
+                  class="w-5 h-5"
+                  src="/img/banner-icons/ig.png"
+                />
+              </a>
+              <a
+                class="p-2.5 bg-slate-800/80 rounded-full hover:bg-primary transition-all transform hover:-translate-y-1"
+                href="#"
+              >
+                <img
+                  alt="TikTok"
+                  class="w-5 h-5"
+                  src="/img/banner-icons/tik tok.png"
+                />
+              </a>
+            </div>
+          </div>
+          <div>
+            <h5
+              class="text-primary font-bold uppercase tracking-widest text-sm mb-6"
+            >
+              CONTÁCTANOS
+            </h5>
+            <ul class="space-y-4 text-sm text-slate-300">
+              <li class="flex items-start space-x-3">
+                <span class="material-symbols-outlined text-primary text-lg"
+                  >location_on</span
+                >
+                <span>Carrera 66 #63-22</span>
+              </li>
+              <li class="flex items-center space-x-3">
+                <span class="material-symbols-outlined text-primary text-lg"
+                  >phone</span
+                >
+                <span>+54 294 4123 4567</span>
+              </li>
+              <li class="flex items-center space-x-3">
+                <span class="material-symbols-outlined text-primary text-lg"
+                  >email</span
+                >
+                <span>info@cordillerainmuebles.com</span>
+              </li>
+            </ul>
+          </div>
+          <!--   <div>
+            <h5
+              class="text-primary font-bold uppercase tracking-widest text-sm mb-6"
+            >
+              ENLACES RÁPIDOS
+            </h5>
+            <ul class="space-y-3 text-sm text-slate-400">
+              <li>
+                <a class="hover:text-primary transition-colors" href="#"
+                  >Búsqueda Residencial</a
+                >
+              </li>
+              <li>
+                <a class="hover:text-primary transition-colors" href="#"
+                  >Oportunidades Comerciales</a
+                >
+              </li>
+              <li>
+                <a class="hover:text-primary transition-colors" href="#"
+                  >Gestión de Alquileres</a
+                >
+              </li>
+              <li>
+                <a class="hover:text-primary transition-colors" href="#"
+                  >Cartera de Inversión</a
+                >
+              </li>
+              <li>
+                <a class="hover:text-primary transition-colors" href="#"
+                  >Asesoría Legal y Fiscal</a
+                >
+              </li>
+            </ul>
+          </div> -->
+          <div class="bg-slate-800/50 p-6 rounded-xl border border-slate-700">
+            <h5 class="text-white font-bold text-lg mb-2">
+              ¿Pensando en vender?
+            </h5>
+            <p class="text-slate-400 text-sm mb-6">
+              Permite que nuestros expertos te ayuden a alcanzar a la audiencia
+              correcta para tu propiedad.
+            </p>
+            <button
+              class="w-full bg-primary text-white font-bold py-3 rounded hover:bg-opacity-90 transition-all flex items-center justify-center space-x-2"
+            >
+              <span class="material-symbols-outlined">campaign</span>
+              <span>PROMOCIONAR PROPIEDAD</span>
+            </button>
+          </div>
+        </div>
+        <div
+          class="pt-8 border-t border-slate-800 text-center text-xs text-slate-500"
+        >
+          <p>© 2026 Cordillera Inmobiliaria. Todos los derechos reservados.</p>
+        </div>
+      </div>
+    </footer>
+    <a
+      class="whatsapp-float fixed bottom-8 right-8 bg-[#25D366] text-white p-4 rounded-full shadow-2xl z-[100] flex items-center justify-center"
+      href="https://wa.me/yournumber"
+      target="_blank"
+    >
+      <svg
+        fill="currentColor"
+        height="32"
+        viewBox="0 0 24 24"
+        width="32"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <path
+          d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.319 1.592 5.548 0 10.058-4.51 10.06-10.059.002-2.696-1.047-5.231-2.956-7.141-1.909-1.908-4.44-2.956-7.139-2.957-5.549 0-10.059 4.51-10.061 10.059-.001 2.105.563 4.14 1.629 5.856l-.993 3.628 3.741-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"
+        ></path>
+      </svg>
+    </a>
+  </body>
+</html>
